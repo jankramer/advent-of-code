@@ -5,6 +5,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
+    duckdb-overlay.url = "github:jankramer/duckdb-nix";
+    duckdb-overlay.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -12,9 +14,12 @@
       self,
       nixpkgs,
       rust-overlay,
+      duckdb-overlay,
     }:
     let
-      overlays = [ (import rust-overlay) ];
+      overlays = [
+        (import rust-overlay)
+      ];
       mkPkgs = system: import nixpkgs { inherit system overlays; };
 
       mkShellForSystem =
@@ -23,7 +28,8 @@
         mkShell {
           buildInputs = [
             (rust-bin.stable.latest.default.override { extensions = [ "rust-src" ]; })
-            nixfmt-rfc-style
+            nixfmt
+            (duckdb-overlay.packages.${system}.default.withExtensions (e: [ e.core_functions ]))
           ];
         };
     in
