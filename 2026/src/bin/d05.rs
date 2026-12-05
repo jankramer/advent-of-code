@@ -1,50 +1,32 @@
+use std::collections::VecDeque;
+
 fn run(input: &str) -> (usize, usize) {
+    let (mut p1, mut p2) = (0, 0);
+
     let buttons = input
         .split_whitespace()
         .map(|s| s.trim_matches(['[', ']']).as_bytes())
         .collect::<Vec<_>>();
 
     let mut numbers = [false; 10000];
-    numbers[0] = true;
+    let mut queue = VecDeque::from_iter([(0, 0)]);
 
-    (0..3).for_each(|_| press_buttons(&buttons, &mut numbers));
-    let p1 = sum_numbers(&numbers);
-
-    let mut p2 = p1;
-    for _ in 0.. {
-        press_buttons(&buttons, &mut numbers);
-        let x = sum_numbers(&numbers);
-        if x == p2 {
-            break;
-        }
-
-        p2 = x;
-    }
-
-    (p1, p2)
-}
-
-fn sum_numbers(numbers: &[bool]) -> usize {
-    numbers
-        .iter()
-        .enumerate()
-        .map(|(i, x)| i * *x as usize)
-        .sum()
-}
-
-fn press_buttons(buttons: &[&[u8]], numbers: &mut [bool; 10000]) {
-    let mut new_numbers = *numbers;
-    for i in 0..10000 {
-        if !numbers[i] {
+    while let Some((n, depth)) = queue.pop_front() {
+        if numbers[n] {
             continue;
         }
 
-        for button in buttons {
-            new_numbers[press_button(i, button)] = true;
+        p1 += n * (depth <= 3) as usize;
+        p2 += n;
+
+        for button in &buttons {
+            queue.push_back((press_button(n, button), depth + 1));
         }
+
+        numbers[n] = true;
     }
 
-    *numbers = new_numbers;
+    (p1, p2)
 }
 
 fn press_button(n: usize, button: &[u8]) -> usize {
@@ -70,24 +52,18 @@ fn press_button(n: usize, button: &[u8]) -> usize {
     }
 }
 
-fn replace(n: usize, a: usize, b: usize) -> usize {
-    let mut new_n = 0;
-    let mut remaining = n;
+fn replace(mut n: usize, a: usize, b: usize) -> usize {
+    let substitute = |digit| if digit == a { b } else { digit };
+    let mut result = 0;
     let mut i = 1;
 
-    if remaining == 0 && a == 0 {
-        return b;
-    }
-
-    while remaining > 0 {
-        let digit = remaining % 10;
-        new_n += i * if digit == a { b } else { digit };
-        remaining /= 10;
-
+    while n >= 10 {
+        result += i * substitute(n % 10);
+        n /= 10;
         i *= 10;
     }
 
-    new_n
+    result + i * substitute(n)
 }
 
 fn oct(n: usize) -> usize {
