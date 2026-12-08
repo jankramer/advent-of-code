@@ -1,5 +1,3 @@
-const MAGIC_NUMBER: usize = 166;
-
 fn run(input: &str) -> (String, String) {
     let lines = input
         .lines()
@@ -10,21 +8,12 @@ fn run(input: &str) -> (String, String) {
     let start_p1 = lines[1].1.parse::<usize>().unwrap();
     let length = lines[2].1.parse::<usize>().unwrap();
 
-    let mut pw = seed.to_string();
-    let mut buffer = "".to_string();
-
-    for i in 0..MAGIC_NUMBER {
-        buffer.clear();
-        buffer.extend(pw[i..=i + i].chars());
-        pw.extend(buffer.chars().rev());
-    }
-
     let (mut p1, mut p2) = (String::with_capacity(length), String::with_capacity(length));
     let start_p2 = start_p1 + 100000000000000;
 
     for i in 0..length {
-        p1 += pwchar(&pw, seed.len(), start_p1 + i - 1);
-        p2 += pwchar(&pw, seed.len(), start_p2 + i - 1);
+        p1 += pwchar(seed, seed.len(), start_p1 + i - 1);
+        p2 += pwchar(seed, seed.len(), start_p2 + i - 1);
     }
 
     (p1, p2)
@@ -56,7 +45,7 @@ fn offset(n: usize, length: usize) -> usize {
     }
 
     let i = iteration(n, length) + 1;
-    n - (5 + (i * i - i) / 2)
+    n - (length + (i * i - i) / 2)
 }
 
 fn main() {
