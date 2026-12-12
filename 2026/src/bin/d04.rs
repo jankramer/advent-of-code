@@ -11,7 +11,7 @@ fn run(input: &str) -> (usize, usize) {
 
 fn shortest_seq(input: &[u8]) -> usize {
     'outer: for length in 1..input.len() {
-        let mut seq = (&input[0..length]).iter().copied().collect::<Vec<_>>();
+        let mut seq = (input[0..length]).to_vec();
 
         for (idx, &char) in input.iter().enumerate() {
             if char == b'?' || seq[idx % length] == char {

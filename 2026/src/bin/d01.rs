@@ -8,7 +8,7 @@ fn run(input: &str) -> (usize, usize) {
     }
 
     let mut xs = xs.into_iter().collect::<Vec<_>>();
-    xs.sort_by(|(_, a), (_, b)| a.cmp(b));
+    xs.sort_by_key(|(_, x)| *x);
 
     (
         xs.iter().rev().take(3).map(|(k, _)| k).product(),

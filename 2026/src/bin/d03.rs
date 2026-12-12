@@ -1,4 +1,4 @@
-use std::collections::{BTreeSet, HashSet};
+use std::collections::HashSet;
 
 fn run(input: &str) -> (usize, usize) {
     let mut points: HashSet<(i64, i64)> = HashSet::new();
@@ -42,7 +42,7 @@ fn run(input: &str) -> (usize, usize) {
             let p3 = (p2.0 + dc, p2.1 - dr);
             let p4 = (p3.0 - dr, p3.1 - dc);
 
-            if points.contains(&p1) && points.contains(&p2) && points.contains(&p3) && points.contains(&p4) {
+            if points.contains(p1) && points.contains(p2) && points.contains(&p3) && points.contains(&p4) {
                 rotated_squares.insert((p1, p2, p3, p4));
             }
         }

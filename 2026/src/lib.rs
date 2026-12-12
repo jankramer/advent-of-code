@@ -1,21 +1,21 @@
 pub mod matrix;
 
-use std::fmt::Display;
+use std::fmt::Debug;
 
-pub fn print<P1: Display, P2: Display>((p1, p2): (P1, P2)) {
-    println!("Part 1: {p1}");
-    println!("Part 2: {p2}");
+pub fn print<P1: Debug, P2: Debug>((p1, p2): (P1, P2)) {
+    println!("Part 1: {p1:?}");
+    println!("Part 2: {p2:?}");
 }
 
 pub fn bench<F: Fn() -> T, T>(func: F) {
     let now = std::time::Instant::now();
     func();
     let nanos = now.elapsed().as_nanos();
-    if nanos < 100 {
+    if nanos < 1 {
         return;
     }
 
-    let iters = 2500000000 / nanos;
+    let iters = (2500000000 / nanos).max(1);
 
     let now = std::time::Instant::now();
     for _ in 0..iters {

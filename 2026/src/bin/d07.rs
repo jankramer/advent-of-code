@@ -1,7 +1,9 @@
 use aoc26::matrix::Matrix;
 use std::collections::BTreeMap;
 
-fn run(input: &str) -> (Option<(i64, i64)>, Option<(i64, i64)>) {
+type Point = (i64, i64);
+
+fn run(input: &str) -> (Option<Point>, Option<Point>) {
     let mut unknowns = BTreeMap::new();
     let (mut eqx, mut eqy, mut indices) = (vec![], vec![], vec![]);
 
@@ -77,8 +79,9 @@ fn add_unknown<'a>(map: &mut BTreeMap<&'a str, usize>, id: &'a str) -> usize {
 }
 
 fn main() {
-    println!("{:?}", run(EX));
-    println!("{:?}", run(IN));
+    assert_eq!(run(EX), (Some((10185, 13797)), None));
+    assert_eq!(run(IN), (Some((10353, 11370)), Some((12465, 15292))));
+    aoc26::print(run(IN));
     aoc26::bench(|| run(IN));
 }
 

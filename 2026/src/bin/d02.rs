@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 const COLORS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
@@ -10,7 +10,7 @@ fn run(input: &str) -> (usize, usize) {
         .filter(|c| c.is_alphabetic())
         .collect::<Vec<_>>();
 
-    let mut distances: HashMap<char, HashMap<char, usize>> = COLORS
+    let distances: HashMap<char, HashMap<char, usize>> = COLORS
         .iter()
         .enumerate()
         .map(|(a_idx, &a)| {

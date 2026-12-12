@@ -22,7 +22,7 @@ fn run(input: &str) -> (usize, String) {
         remaining.insert(id);
     }
 
-    let (&corner, mut nbs) = g.iter().find(|(id, nbs)| nbs.len() == 2).unwrap();
+    let (&corner, nbs) = g.iter().find(|(_id, nbs)| nbs.len() == 2).unwrap();
     let mut current = *nbs.iter().next().unwrap();
     let mut grid = vec![corner, current];
 
@@ -65,7 +65,7 @@ fn run(input: &str) -> (usize, String) {
                 new_grid = flip(&new_grid, size);
             }
 
-            for i in 0..rotations {
+            for _i in 0..rotations {
                 new_grid = rotate(&new_grid, size);
             }
 
@@ -100,7 +100,7 @@ fn run(input: &str) -> (usize, String) {
     unreachable!();
 }
 
-fn flip(grid: &Vec<usize>, size: usize) -> Vec<usize> {
+fn flip(grid: &[usize], size: usize) -> Vec<usize> {
     let mut new_grid = vec![];
     for y in 0..size {
         for x in 0..size {
@@ -111,7 +111,7 @@ fn flip(grid: &Vec<usize>, size: usize) -> Vec<usize> {
     new_grid
 }
 
-fn rotate(grid: &Vec<usize>, size: usize) -> Vec<usize> {
+fn rotate(grid: &[usize], size: usize) -> Vec<usize> {
     let mut new_grid = vec![];
     for y in 0..size {
         for x in 0..size {
